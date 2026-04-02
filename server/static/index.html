@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ink-dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>ink-dashboard</h1>
+
+    <!-- Preview -->
+    <section class="card">
+      <h2>Aperçu</h2>
+      <div class="preview-wrap">
+        <img id="preview" src="/api/dashboard" alt="Dashboard preview">
+      </div>
+      <div class="actions">
+        <button onclick="refreshPreview('dashboard')">Dashboard</button>
+        <button onclick="refreshPreview('photo')">Photo aléatoire</button>
+      </div>
+    </section>
+
+    <!-- Mode -->
+    <section class="card">
+      <h2>Mode actif</h2>
+      <div class="mode-switch">
+        <label>
+          <input type="radio" name="mode" value="dashboard" checked> Dashboard
+        </label>
+        <label>
+          <input type="radio" name="mode" value="photo"> Photo
+        </label>
+      </div>
+    </section>
+
+    <!-- Photos -->
+    <section class="card">
+      <h2>Photos</h2>
+      <div class="upload-zone" id="dropZone">
+        <p>Glisser une photo ici ou <label class="file-label">parcourir<input type="file" id="fileInput" accept="image/*" hidden></label></p>
+      </div>
+      <div id="photoList" class="photo-list"></div>
+    </section>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
